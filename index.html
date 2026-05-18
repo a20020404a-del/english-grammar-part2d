@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>えいご練習帳 Part 2（後半③）— 中学２年レベル</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff9f0; --surface: #ffffff; --surface2: #fff3e0;
+      --border: #ffd580; --accent: #ff7043; --accent2: #ff4081;
+      --accent3: #7c4dff; --gold: #ffb300; --text: #3e2723;
+      --muted: #8d6e63; --green: #00c853; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image: radial-gradient(circle at 10% 20%, rgba(255,112,67,.06) 0%, transparent 50%), radial-gradient(circle at 90% 80%, rgba(124,77,255,.06) 0%, transparent 50%);
+      color: var(--text);
+      font-family: 'Nunito', 'Hiragino Maru Gothic ProN', sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #ff7043 0%, #ff4081 50%, #7c4dff 100%);
+      padding: 40px 24px 36px; text-align: center; position: relative; overflow: hidden;
+    }
+    header::before { content: '⭐'; position: absolute; top: 10px; left: 20px; font-size: 2rem; opacity: .4; animation: spin 6s linear infinite; }
+    header::after  { content: '🌟'; position: absolute; top: 14px; right: 24px; font-size: 1.8rem; opacity: .4; animation: spin 8s linear infinite reverse; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .header-deco { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+    .header-deco span { font-size: 1.6rem; }
+    header h1 { font-size: clamp(1.5rem, 5vw, 2.4rem); font-weight: 900; color: #fff; letter-spacing: .04em; text-shadow: 0 3px 0 rgba(0,0,0,.2); }
+    header h1 span { background: #fff; color: #ff4081; padding: 0 10px; border-radius: 8px; display: inline-block; }
+    header p { color: rgba(255,255,255,.9); margin-top: 10px; font-size: 1rem; font-weight: 700; }
+    .header-stars { margin-top: 12px; font-size: 1.2rem; letter-spacing: 4px; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 16px 12px; background: #fff; border-bottom: 3px solid #ffd580;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(255,112,67,.1);
+    }
+    nav a {
+      text-decoration: none; color: var(--muted); font-size: .78rem; font-weight: 800;
+      padding: 7px 12px; border-radius: 20px; border: 2px solid #ffe0b2;
+      background: #fff8f0; transition: all .2s; white-space: nowrap;
+    }
+    nav a:hover, nav a.active { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 0 rgba(255,112,67,.3); }
+    .progress-bar-wrap { max-width: 860px; margin: 24px auto 0; padding: 0 20px; }
+    .progress-info { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .progress-info .prog-count { font-size: 1.1rem; color: var(--accent); font-weight: 900; }
+    .progress-bar { height: 14px; background: #ffe0b2; border-radius: 7px; overflow: hidden; border: 2px solid #ffd580; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #ff7043, #ff4081, #7c4dff); border-radius: 7px; transition: width .5s ease; width: 0%; position: relative; }
+    .progress-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent); border-radius: 7px; }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+    .grammar-section { margin-bottom: 56px; }
+    .grammar-section:nth-child(1) { --sc: #ff7043; --sc-bg: #fff3e0; --sc-light: #fff8f0; }
+    .grammar-section:nth-child(2) { --sc: #e91e8c; --sc-bg: #fce4ec; --sc-light: #fdf0f6; }
+    .grammar-section:nth-child(3) { --sc: #7c4dff; --sc-bg: #ede7f6; --sc-light: #f5f0fd; }
+    .grammar-section:nth-child(4) { --sc: #0091ea; --sc-bg: #e3f2fd; --sc-light: #f0f7ff; }
+    .grammar-section:nth-child(5) { --sc: #00bfa5; --sc-bg: #e0f2f1; --sc-light: #f0fbf9; }
+    .grammar-section:nth-child(6) { --sc: #ff6d00; --sc-bg: #fff3e0; --sc-light: #fff8f0; }
+    .grammar-section:nth-child(7) { --sc: #2e7d32; --sc-bg: #e8f5e9; --sc-light: #f0faf0; }
+    .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; background: var(--sc-bg); border-radius: 20px; padding: 14px 18px; border: 3px solid var(--sc); box-shadow: 0 4px 0 var(--sc); }
+    .section-num { width: 44px; height: 44px; border-radius: 50%; background: var(--sc); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; color: #fff; flex-shrink: 0; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+    .section-title { font-size: 1.15rem; font-weight: 900; color: var(--sc); }
+    .section-title small { display: block; font-size: .78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .section-badge { margin-left: auto; font-size: .8rem; background: #fff; border: 2px solid var(--sc); border-radius: 20px; padding: 4px 12px; color: var(--muted); white-space: nowrap; font-weight: 700; }
+    .section-badge .score { color: var(--sc); font-weight: 900; font-size: 1rem; }
+    .question-card { background: var(--surface); border: 2.5px solid #ffe0b2; border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; transition: all .2s; box-shadow: 0 3px 0 #ffd580; }
+    .question-card:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #ffd580; }
+    .question-card.revealed { border-color: var(--sc); box-shadow: 0 4px 0 var(--sc); }
+    .question-top { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; cursor: pointer; user-select: none; background: var(--sc-light, #fff8f0); }
+    .question-card.revealed .question-top { background: var(--sc-bg, #fff3e0); }
+    .q-num { font-size: .75rem; font-weight: 900; color: #fff; background: var(--sc, var(--accent)); border-radius: 20px; padding: 3px 10px; flex-shrink: 0; margin-top: 2px; }
+    .q-jp { flex: 1; font-size: 1rem; line-height: 1.7; font-weight: 700; color: var(--text); }
+    .q-icon { flex-shrink: 0; font-size: 1.3rem; transition: transform .3s; }
+    .question-card.revealed .q-icon { transform: rotate(180deg); }
+    .answer-panel { display: none; border-top: 2px dashed var(--sc, #ffd580); padding: 18px 18px 16px; background: #fff; }
+    .question-card.revealed .answer-panel { display: block; }
+    .ans-label { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 900; letter-spacing: .06em; color: #fff; background: var(--green); border-radius: 20px; padding: 3px 12px; margin-bottom: 10px; }
+    .ans-text { font-size: 1.15rem; font-weight: 900; color: var(--sc, var(--accent)); margin-bottom: 14px; padding: 10px 16px; background: var(--sc-bg, #fff3e0); border-radius: 12px; border-left: 5px solid var(--sc, var(--accent)); }
+    .exp-label { display: inline-flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 900; letter-spacing: .06em; color: #fff; background: var(--gold); border-radius: 20px; padding: 3px 12px; margin-bottom: 10px; }
+    .exp-text { font-size: .9rem; color: #5d4037; line-height: 1.8; background: #fffde7; border-radius: 12px; padding: 10px 14px; border: 2px solid #ffe082; }
+    .exp-text strong { color: var(--accent); font-weight: 900; }
+    .exp-text code { background: #fff3e0; color: var(--accent3); padding: 1px 8px; border-radius: 6px; font-family: monospace; font-size: .9em; font-weight: 800; border: 1px solid #ffe0b2; }
+    .section-complete { text-align: center; padding: 16px; background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border: 3px solid var(--green); border-radius: var(--radius); color: #1b5e20; font-weight: 900; font-size: 1rem; margin-top: 12px; display: none; box-shadow: 0 4px 0 rgba(0,200,83,.3); animation: pop .4s ease; }
+    @keyframes pop { 0% { transform: scale(.8); opacity: 0; } 70% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
+    footer { text-align: center; padding: 28px; color: var(--muted); font-size: .85rem; font-weight: 700; border-top: 3px dashed #ffd580; background: #fff8f0; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fff3e0; }
+    ::-webkit-scrollbar-thumb { background: #ffb74d; border-radius: 4px; }
+    .speak-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 10px; padding: 7px 16px;
+      background: #fff; border: 2.5px solid var(--sc, var(--accent));
+      border-radius: 20px; color: var(--sc, var(--accent));
+      font-family: inherit; font-weight: 800; font-size: .88rem;
+      cursor: pointer; transition: all .2s; box-shadow: 0 3px 0 var(--sc, var(--accent));
+    }
+    .speak-btn:hover { background: var(--sc, var(--accent)); color: #fff; transform: translateY(-2px); box-shadow: 0 5px 0 var(--sc, var(--accent)); }
+    .speak-btn:active { transform: translateY(0); box-shadow: 0 1px 0 var(--sc, var(--accent)); }
+    .speak-btn.speaking { background: var(--sc, var(--accent)); color: #fff; animation: pulse .6s ease infinite alternate; }
+    @keyframes pulse { from { opacity: .8; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-deco"><span>📚</span><span>✏️</span><span>🌈</span><span>⭐</span><span>🎯</span></div>
+  <h1>えいご練習帳 <span>Part 2 後半③</span></h1>
+  <p>中学２年レベル ✦ 全70問（No.28〜34） ✦ 日本語 → 英語</p>
+  <div class="header-stars">⭐⭐⭐⭐⭐</div>
+</header>
+
+<nav id="mainNav">
+  <a href="#s28">㉘現在完了(継続)</a>
+  <a href="#s29">㉙現在完了(完了)</a>
+  <a href="#s30">㉚現在完了(経験)</a>
+  <a href="#s31">㉛現在完了進行形</a>
+  <a href="#s32">㉜that節</a>
+  <a href="#s33">㉝受身①</a>
+  <a href="#s34">㉞受身②</a>
+</nav>
+
+<div class="progress-bar-wrap">
+  <div class="progress-info">
+    <span>🏆 がんばり記録</span>
+    <span class="prog-count" id="progressText">0 / 70 問</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     28. 現在完了—継続
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s28">
+  <div class="section-header">
+    <div class="section-num">28</div>
+    <div class="section-title">現在完了—継続<small>have/has + 過去分詞 + for/since「ずっと〜している」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s28">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私は3年間英語を勉強しています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have studied English for three years.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>have/has + 過去分詞</code> で現在完了。継続は <code>for + 期間</code>「〜間」を使う。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼女は2010年からここに住んでいます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has lived here since 2010.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>since + 起点（年・時点）</code>「〜から（ずっと）」。<code>for</code> は期間、<code>since</code> は起点の違いに注意。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼らは子供のころからずっと友達です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">They have been friends since childhood.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>have been</code> は be 動詞の現在完了形。「子供のころから」は <code>since childhood</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼は10年間この会社で働いています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He has worked at this company for ten years.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">He → <code>has + 過去分詞</code>。「〜で働く」は <code>work at</code>（会社・場所）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">彼女はここに来て5時間になります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has been here for five hours.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>has been here</code> で「ここにいる（状態が続いている）」。<code>for five hours</code>「5時間」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">私は先週からずっと具合が悪いです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have been sick since last week.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>have been sick</code>「ずっと具合が悪い」。起点は <code>since last week</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼らは長い間お互いを知っています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">They have known each other for a long time.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>know</strong> の過去分詞は <code>known</code>。「長い間」は <code>for a long time</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">私は2020年から日本語を習っています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have studied Japanese since 2020.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">年号を起点に使うときは <code>since + 年</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">あなたはどのくらいここに住んでいますか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">How long have you lived here?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">継続の期間を尋ねるときは <code>How long have/has + 主語 + 過去分詞?</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s28">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼女はずっとこのチームの一員です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has been a member of this team for a long time.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>has been a member</code>「メンバーであり続けている」。<code>for a long time</code> で継続の期間を表す。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s28">🌟 セクション28 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     29. 現在完了—完了
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s29">
+  <div class="section-header">
+    <div class="section-num">29</div>
+    <div class="section-title">現在完了—完了<small>just / already / yet「ちょうど〜した／もう〜した／まだ〜していない」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s29">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私はもう宿題を終えました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have already finished my homework.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>already</code>「もう・すでに」は <code>have</code> と過去分詞の間に置く。肯定文で使う。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼女はちょうど家に帰ってきたところです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has just come home.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>just</code>「ちょうど〜したところ」は <code>have</code> と過去分詞の間に置く。<strong>come</strong> の過去分詞は <code>come</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">もうお昼ご飯を食べましたか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Have you eaten lunch yet?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>yet</code>「もう（疑問文）・まだ（否定文）」は文末に置く。疑問文では「もうしましたか？」の意味。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼はまだその本を読んでいません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He hasn't read the book yet.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">否定文の <code>yet</code>「まだ〜していない」は文末。<strong>read</strong> の過去分詞は <code>read</code>（発音は「レッド」）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">電車はちょうど出発したところです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">The train has just left.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>leave</strong> の過去分詞は <code>left</code>（不規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">私はもうその映画を見ました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have already seen that movie.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>see</strong> の過去分詞は <code>seen</code>（不規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼女はもう手紙を書きました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has already written the letter.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>write</strong> の過去分詞は <code>written</code>（不規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼はまだ宿題を終えていません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He hasn't finished his homework yet.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>hasn't（has not）+ 過去分詞 + yet</code> で「まだ〜していない」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">私はちょうど昼食を食べ終えたところです。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have just finished eating lunch.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>finish eating</code>「食べ終える」（finish の後は動名詞）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s29">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼らはもう出発しましたか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Have they left yet?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">疑問文での <code>yet</code> は文末。<code>Have + 主語 + 過去分詞 + yet?</code> の形。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s29">🌟 セクション29 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     30. 現在完了—経験
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s30">
+  <div class="section-header">
+    <div class="section-num">30</div>
+    <div class="section-title">現在完了—経験<small>ever / never / once / twice「〜したことがある／ない」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s30">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私は一度も外国に行ったことがありません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have never been abroad.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>never</code>「一度も〜ない」は <code>have</code> と過去分詞の間。「外国に行ったことがある」は <code>have been abroad</code>（go ではなく be を使う）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼女は富士山に登ったことがあります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has climbed Mt. Fuji before.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">経験を表すときは文末に <code>before</code>「以前に」を置くことが多い。<code>has climbed</code>（規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">あなたは寿司を食べたことがありますか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Have you ever eaten sushi?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">経験の疑問文は <code>Have you ever + 過去分詞?</code>。<code>ever</code>「今までに」は過去分詞の前。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼は一度も遅刻したことがありません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He has never been late.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">「遅刻する」は <code>be late</code>（状態）。<code>has never been late</code>「一度も遅刻したことがない」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">私は京都に二度行ったことがあります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have been to Kyoto twice.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">「〜に行ったことがある」は <code>have been to</code>（have gone to は「行ってしまった＝今ここにいない」の意味）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">彼女はこの映画を三回見たことがあります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has seen this movie three times.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">回数は文末に置く。<code>once（1回）/ twice（2回）/ three times（3回）</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">あなたはスキーをしたことがありますか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Have you ever skied?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>ski</strong> の過去分詞は <code>skied</code>（規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">私は一度も魚を食べたことがありません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have never eaten fish.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>eat</strong> の過去分詞は <code>eaten</code>（不規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">彼は外国に住んだことがあります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He has lived abroad before.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>lived abroad</code>「外国に住んだ」。<code>abroad</code> は前置詞なしで使う副詞。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s30">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">私たちは以前に会ったことがあります。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">We have met before.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>meet</strong> の過去分詞は <code>met</code>（不規則変化）。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s30">🌟 セクション30 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     31. 現在完了進行形
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s31">
+  <div class="section-header">
+    <div class="section-num">31</div>
+    <div class="section-title">現在完了進行形<small>have/has been + 動詞ing「ずっと〜し続けている」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s31">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私は2時間ずっと勉強しています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have been studying for two hours.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>have/has been + 動詞ing</code> で現在完了進行形。「ずっと〜し続けている（今も続行中）」を表す。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼女は今朝からずっと料理しています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has been cooking since this morning.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">She → <code>has been cooking</code>。起点に <code>since this morning</code>「今朝から」を使う。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">彼らは1時間サッカーをし続けています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">They have been playing soccer for an hour.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">They → <code>have been playing</code>。「1時間」は <code>for an hour</code>（for + 期間）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼は30分間電話で話し続けています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He has been talking on the phone for thirty minutes.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">He → <code>has been talking</code>。「電話で話す」は <code>talk on the phone</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">私は先週からずっとこの本を読んでいます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I have been reading this book since last week.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">現在完了進行形＋<code>since last week</code>「先週から」。今もまだ読んでいる状態。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">彼女は3年間ピアノを練習し続けています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has been practicing the piano for three years.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">She → <code>has been practicing</code>。「3年間」は <code>for three years</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">彼らはずっと待ち続けています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">They have been waiting for a long time.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>have been waiting</code>「ずっと待っている」。動作が今も進行中というニュアンスを出す。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">彼は何時間も働き続けています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He has been working for many hours.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">「何時間も」は <code>for many hours</code> または <code>for hours</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">彼女はずっとあなたを探しています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She has been looking for you.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">「〜を探す」は <code>look for</code>（句動詞）。現在完了進行形にすると <code>has been looking for</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s31">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">あなたはどのくらいの間、英語を勉強し続けていますか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">How long have you been studying English?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">現在完了進行形の疑問文は <code>How long have/has + 主語 + been + 動詞ing?</code>。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s31">🌟 セクション31 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     32. that節
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s32">
+  <div class="section-header">
+    <div class="section-num">32</div>
+    <div class="section-title">that 節<small>think / know / believe / say + that 〜「〜だと思う・知っている」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s32">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">私は彼が正しいと思います。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I think that he is right.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>think + that + 文</code> で「〜だと思う」。<code>that</code> は省略することもできる（<code>I think he is right.</code>）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">彼女は彼が来ると信じています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She believes that he will come.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>believe + that + 文</code>「〜だと信じる」。that 節の中は未来のことでも <code>will</code> を使う。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">私は彼女が医者だと知っています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I know that she is a doctor.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>know + that + 文</code>「〜だと知っている」。事実を述べるときは現在形。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼は試合に勝つと確信しています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is sure that he will win the game.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>be sure that + 文</code>「〜だと確信している」。形容詞 <code>sure</code> も that 節を取れる。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">私は彼女が幸せだと願っています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I hope that she is happy.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>hope + that + 文</code>「〜だといいと思う・願う」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">彼は雨が降ると思っています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He thinks that it will rain.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">主語が he → <code>thinks</code>（三単現の s）。that 節の中は主語が変わっても構わない。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">私は彼が嘘をついていないと思います。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">I don't think that he is lying.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">否定はふつう主節の動詞を否定する（<code>I don't think〜</code>）。<code>I think that he is not lying.</code> も正しいが前者の方が自然。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">先生は私が努力すれば成功すると言いました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">The teacher said that I would succeed if I tried hard.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">過去の文（said）の that 節では時制の一致が起こり、<code>will → would</code> になる。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">彼女は試験に合格できると確信しています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She is confident that she can pass the exam.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>be confident that</code>「〜だと自信を持っている」。<code>pass the exam</code>「試験に合格する」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s32">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">彼女は地球が丸いと知っています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She knows that the earth is round.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">普遍的な事実は、主節が現在でも過去でも that 節は現在形のまま（<code>is</code>）。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s32">🌟 セクション32 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     33. 受身—1
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s33">
+  <div class="section-header">
+    <div class="section-num">33</div>
+    <div class="section-title">受身①<small>be 動詞 + 過去分詞「〜される・〜された」</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s33">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">英語は世界中で話されています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">English is spoken all over the world.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">受身（受動態）の基本形は <code>be 動詞 + 過去分詞</code>。<strong>speak</strong> の過去分詞は <code>spoken</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">この本は多くの人に読まれています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This book is read by many people.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">動作をする人（行為者）を示すときは <code>by + 人</code>。<strong>read</strong> の過去分詞は <code>read</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">この橋は1900年に建てられました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This bridge was built in 1900.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">過去の受身は <code>was/were + 過去分詞</code>。<strong>build</strong> の過去分詞は <code>built</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">この部屋は毎日掃除されます。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This room is cleaned every day.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">現在の受身は <code>am/is/are + 過去分詞</code>。<strong>clean</strong> の過去分詞は <code>cleaned</code>（規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">この歌は若者に愛されています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This song is loved by young people.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>love</strong> の過去分詞は <code>loved</code>（e で終わるので d のみ追加）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">窓が誰かに割られました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">The window was broken by someone.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">過去の受身 <code>was broken</code>。<strong>break</strong> の過去分詞は <code>broken</code>（不規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">このケーキは母によって作られました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This cake was made by my mother.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>make</strong> の過去分詞は <code>made</code>（不規則変化）。「〜によって」は <code>by</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">その手紙は昨日送られました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">The letter was sent yesterday.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>send</strong> の過去分詞は <code>sent</code>（不規則変化）。行為者が不明なとき <code>by 〜</code> は省略できる。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">日本語は多くの国で学ばれています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">Japanese is studied in many countries.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>study</strong> の過去分詞は <code>studied</code>（y を i に変えて ed）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s33">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">その映画は昨年公開されました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">The movie was released last year.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">「公開される」は <code>be released</code>。<strong>release</strong> の過去分詞は <code>released</code>（規則変化）。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s33">🌟 セクション33 クリア！ すごい！🎊</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     34. 受身—2
+══════════════════════════════════════ -->
+<section class="grammar-section" id="s34">
+  <div class="section-header">
+    <div class="section-num">34</div>
+    <div class="section-title">受身②<small>否定・疑問・助動詞の受身</small></div>
+    <div class="section-badge">正解数 <span class="score" id="score-s34">0</span>/10</div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q1</span><span class="q-jp">この問題は私には解けません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This problem cannot be solved by me.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">助動詞の受身は <code>助動詞 + be + 過去分詞</code>。<code>cannot be solved</code>「解くことができない（受身）」。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q2</span><span class="q-jp">この仕事は今日中に終わらせなければなりません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">This work must be finished today.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>must be + 過去分詞</code>「〜されなければならない」。助動詞受身の形。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q3</span><span class="q-jp">この建物はいつ建てられましたか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">When was this building built?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">受身の疑問文は <code>be 動詞</code> を先頭へ。疑問詞がある場合は疑問詞を一番前に置く。<code>When + was + 主語 + 過去分詞?</code></div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q4</span><span class="q-jp">彼女は先生に褒められました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">She was praised by her teacher.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>praise</strong> の過去分詞は <code>praised</code>（規則変化）。「〜に褒められた」は <code>be praised by</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q5</span><span class="q-jp">その試合は悪天候のため中止されました。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">The game was canceled due to bad weather.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>cancel</strong> の過去分詞は <code>canceled</code>（米）。「〜のために」は <code>due to</code> または <code>because of</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q6</span><span class="q-jp">彼は皆に好かれています。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">He is liked by everyone.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">現在の受身 <code>is liked</code>。「皆に」は <code>by everyone</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q7</span><span class="q-jp">この写真はいつ撮られましたか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">When was this photo taken?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><strong>take</strong> の過去分詞は <code>taken</code>（不規則変化）。「写真を撮る」は <code>take a photo</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q8</span><span class="q-jp">その映画はまだ公開されていません。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">The movie has not been released yet.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">現在完了の受身は <code>have/has + been + 過去分詞</code>。否定は <code>has not been released</code>、文末に <code>yet</code>。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q9</span><span class="q-jp">その本は来月出版される予定です。</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">The book is going to be published next month.</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text"><code>be going to + be + 過去分詞</code> で未来の受身。<strong>publish</strong> の過去分詞は <code>published</code>（規則変化）。</div>
+    </div>
+  </div>
+
+  <div class="question-card" data-section="s34">
+    <div class="question-top" onclick="toggle(this)"><span class="q-num">Q10</span><span class="q-jp">この歌はどの国で生まれましたか？</span><span class="q-icon">▼</span></div>
+    <div class="answer-panel">
+      <div class="ans-label">✅ 答え</div><div class="ans-text">In which country was this song born?</div>
+      <div class="exp-label">💡 解説</div><div class="exp-text">受身の疑問文。疑問詞句 <code>In which country</code> を先頭に置き、<code>was + 主語 + 過去分詞</code> の語順になる。</div>
+    </div>
+  </div>
+  <div class="section-complete" id="complete-s34">🌟 全セクションコンプリート！！ 最高！！🎊🎉🏆</div>
+</section>
+
+</main>
+
+<footer>📚 えいご練習帳 Part 2 後半③（No.28〜34） ✦ 全70問 🎉</footer>
+
+<script>
+  const sectionCounts = {};
+  const TOTAL = 70;
+
+  function toggle(btn) {
+    const card = btn.closest('.question-card');
+    const section = card.dataset.section;
+    const wasRevealed = card.classList.contains('revealed');
+    card.classList.toggle('revealed');
+    if (!wasRevealed) {
+      sectionCounts[section] = (sectionCounts[section] || 0) + 1;
+      updateScore(section);
+      updateProgress();
+      checkSectionComplete(section);
+    }
+  }
+
+  function updateScore(section) {
+    const el = document.getElementById('score-' + section);
+    if (el) el.textContent = sectionCounts[section] || 0;
+  }
+
+  function updateProgress() {
+    const total = Object.values(sectionCounts).reduce((a, b) => a + b, 0);
+    document.getElementById('progressFill').style.width = Math.min((total / TOTAL) * 100, 100) + '%';
+    document.getElementById('progressText').textContent = total + ' / ' + TOTAL + ' 問';
+  }
+
+  function checkSectionComplete(section) {
+    if ((sectionCounts[section] || 0) >= 10) {
+      const el = document.getElementById('complete-' + section);
+      if (el) el.style.display = 'block';
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        const link = document.querySelector('nav a[href="#' + entry.target.id + '"]');
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.grammar-section').forEach(s => observer.observe(s));
+
+  function speak(text, btn) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.85;
+    utter.pitch = 1.0;
+    btn.classList.add('speaking');
+    utter.onend = () => btn.classList.remove('speaking');
+    utter.onerror = () => btn.classList.remove('speaking');
+    window.speechSynthesis.speak(utter);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.ans-text').forEach(el => {
+      const text = el.textContent.trim();
+      const btn = document.createElement('button');
+      btn.className = 'speak-btn';
+      btn.innerHTML = '🔊 発音を聞く';
+      btn.onclick = (e) => { e.stopPropagation(); speak(text, btn); };
+      el.appendChild(btn);
+    });
+  });
+</script>
+</body>
+</html>
